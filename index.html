@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hmzz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== SCENE ALAM (POHON) ==================== -->
+    <div class="scene-container">
+        <!-- TOMBOL BANTUAN & SKIP (Page Pohon memanggil Help 1) -->
+        <button class="help-btn" id="mainHelpBtn" onclick="showHelp(1)">HELP</button>
+        <button id="skipBtn">SKIP &gt;&gt;</button>
+
+        <div id="fireworks-container"></div>
+        <div id="stars-container"></div>
+        <div class="moon"></div>
+        
+        <div class="hill" id="hill">
+            <div id="grass-container"></div>
+
+            <!-- WADAH UTAMA POHON -->
+            <div class="tree-wrapper" id="treeWrapper">
+                
+                <!-- POHON LAYU MURNI DARI KODE SVG -->
+                <svg class="majestic-tree" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#3e2723" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Akar & Batang Utama -->
+                        <path d="M 280,600 C 290,560 295,500 300,450 C 305,500 310,560 320,600" stroke-width="45" fill="#3e2723"/>
+                        <path d="M 300,460 L 300,320" stroke-width="35" />
+                        
+                        <!-- Cabang Kiri Besar -->
+                        <path d="M 300,380 C 250,350 180,330 120,290" stroke-width="22" />
+                        <path d="M 180,335 C 130,340 80,340 40,310" stroke-width="12" />
+                        <path d="M 140,305 C 110,260 80,220 50,210" stroke-width="10" />
+                        <path d="M 220,352 C 180,280 150,240 100,200" stroke-width="15" />
+
+                        <!-- Cabang Tengah/Atas -->
+                        <path d="M 300,330 C 280,250 250,180 230,100" stroke-width="20" />
+                        <path d="M 260,200 C 220,160 180,120 150,90" stroke-width="12" />
+                        <path d="M 240,150 C 260,100 280,60 300,40" stroke-width="10" />
+                        <path d="M 300,330 C 330,260 350,180 370,100" stroke-width="18" />
+                        <path d="M 345,160 C 380,120 410,90 450,70" stroke-width="12" />
+
+                        <!-- Cabang Kanan Besar -->
+                        <path d="M 300,370 C 350,340 420,320 480,280" stroke-width="22" />
+                        <path d="M 420,325 C 470,330 520,330 560,300" stroke-width="12" />
+                        <path d="M 460,295 C 490,250 520,210 550,200" stroke-width="10" />
+                        <path d="M 380,342 C 420,270 450,230 500,190" stroke-width="15" />
+                        
+                        <!-- Ranting Ranting Halus -->
+                        <g stroke-width="6">
+                            <path d="M 120,290 C 90,280 70,250 40,240" />
+                            <path d="M 100,200 C 80,160 50,140 30,120" />
+                            <path d="M 230,100 C 210,60 180,40 150,20" />
+                            <path d="M 370,100 C 390,60 420,40 450,20" />
+                            <path d="M 500,190 C 520,150 550,130 570,110" />
+                            <path d="M 480,280 C 510,270 530,240 560,230" />
+                            <path d="M 300,40 C 310,20 320,10 330,0" />
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- KANVAS DAUN (Di-generate via JS) -->
+                <div id="leaves-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIRAI -->
+    <div class="curtain-container" id="curtainContainer">
+        <div class="curtain left-curtain"></div>
+        <div class="curtain right-curtain"></div>
+        <button id="startBtn">START</button>
+    </div>
+
+    <!-- ALAT PENYIRAM -->
+    <div id="wateringCanWrapper">
+        <svg class="watering-can" id="wateringCan" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30,40 L70,40 L65,75 L35,75 Z" fill="#4a69bd"/>
+            <path d="M30,45 L15,40 L18,35 L30,42" fill="none" stroke="#4a69bd" stroke-width="5" stroke-linecap="round"/>
+            <path d="M70,50 L90,30 L95,35 L88,54" fill="none" stroke="#4a69bd" stroke-width="6" stroke-linecap="round"/>
+            <path d="M92,26 L98,32" fill="none" stroke="#f6b93b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50,40 C50,25 35,25 35,35" fill="none" stroke="#2f3640" stroke-width="4"/>
+        </svg>
+        <div id="waterStream"></div>
+    </div>
+
+    <!-- POP UP ALUR CERITA (TETAP SAMA) -->
+    <div class="popup-container" id="popup1">
+        <h3>Gawat!</h3>
+        <p>Pohon ini layu, siram dengan air agar pohon ini bisa tumbuh subur. Gerakkan alat penyiramnya ke arah pohon!</p>
+    </div>
+
+    <div class="popup-container" id="popup2">
+        <p>Anggap pohon itu adalah kamu, air yang dibutuhkan oleh pohon itu adalah semua usaha yang sudah kamu lakukan untuk menggapai impianmu. Coba ingat-ingat dan sebutkan apa saja usaha yang sudah kamu lakukan!</p>
+        <textarea id="userInput" placeholder="ketik di sini cpt gausah bnyk ketawa"></textarea>
+        <button id="siramBtn">Siram</button>
+    </div>
+
+    <div class="popup-container" id="popup3">
+        <h3>Selamat!</h3>
+        <p>Kamu telah berhasil menyelamatkan pohon ini, lihatlah sekarang pohon ini sudah lebih indah dibanding sebelumnya!</p>
+        <button id="selesaiBtn">Tutup</button>
+    </div>
+
+    <!-- POP UP 4 (PESAN TERAKHIR & CLAIM HADIAH) -->
+    <div class="popup-container" id="popup4">
+        <p>Makasi ucapan alay/gaje nya aowkwk, but i hope u get what i mean with that analogy. Congratsss on making your dream come true! Here’s a little gift for you..</p>
+        <button id="claimBtn">Claim Gift</button>
+    </div>
+
+    <!-- PETI HARTA KARUN -->
+    <a href="halaman_selanjutnya.html" id="treasureChestWrapper" class="chest-hidden">
+        <svg class="treasure-chest" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="150" rx="90" ry="10" fill="rgba(0,0,0,0.5)" />
+            <circle cx="25" cy="135" r="12" fill="#f1c40f" />
+            <circle cx="175" cy="135" r="12" fill="#f1c40f" />
+            <path d="M 20,70 L 180,70 C 185,70 185,130 180,130 L 20,130 C 15,130 15,70 20,70 Z" fill="#6e3e18" stroke="#3d220f" stroke-width="4"/>
+            <line x1="20" y1="90" x2="180" y2="90" stroke="#4a2c11" stroke-width="3" />
+            <line x1="20" y1="110" x2="180" y2="110" stroke="#4a2c11" stroke-width="3" />
+            <path d="M 15,70 C 15,10 185,10 185,70 Z" fill="#804a1f" stroke="#3d220f" stroke-width="4"/>
+            <path d="M 15,70 C 15,20 185,20 185,70 Z" fill="#995a24" />
+            <path d="M 50,25 C 50,25 50,130 50,130" stroke="#f1c40f" stroke-width="16" />
+            <path d="M 150,25 C 150,25 150,130 150,130" stroke="#f1c40f" stroke-width="16" />
+            <rect x="15" y="65" width="170" height="15" fill="#f1c40f" rx="3" />
+            <path d="M 85,60 C 85,50 115,50 115,60 L 115,65 C 125,70 125,95 100,100 C 75,95 75,70 85,65 Z" fill="#f39c12" stroke="#d35400" stroke-width="2"/>
+            <circle cx="100" cy="70" r="14" fill="#f1c40f" />
+            <circle cx="100" cy="70" r="4" fill="#a04000" />
+        </svg>
+    </a>
+
+    <!-- ==================== VIEW PAGE 01 (RETRO STYLE - MAIN ENVELOPE) ==================== -->
+    <div id="page01" class="retro-view">
+        <!-- Page Amplop memanggil Help 2 -->
+        <button class="help-btn retro-help-btn" onclick="showHelp(2)">HELP</button>
+        
+        <div class="pixel-clouds">
+            <div class="p-cloud cloud-1"></div>
+            <div class="p-cloud cloud-2"></div>
+            <div class="p-cloud cloud-3"></div>
+        </div>
+
+        <div class="envelope-grid-p1">
+            <div class="envelope-row">
+                <button class="envelope-btn" data-target="maba">
+                    <div class="envelope-graphic"></div>
+                    <span>MABA</span>
+                </button>
+                <button class="envelope-btn" data-target="dokum">
+                    <div class="envelope-graphic"></div>
+                    <span>DOKUM</span>
+                </button>
+                <button class="envelope-btn" data-target="semdih">
+                    <div class="envelope-graphic"></div>
+                    <span>SEMDIH</span>
+                </button>
+            </div>
+            <div class="envelope-row center-row">
+                <button class="envelope-btn" data-target="semnang">
+                    <div class="envelope-graphic"></div>
+                    <span>SEMNANG</span>
+                </button>
+                <button class="envelope-btn" data-target="bokek">
+                    <div class="envelope-graphic"></div>
+                    <span>BOKEK</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="retro-ground">
+            <div class="pixel-plant plant-left"></div>
+            <div class="pixel-mushroom shroom-left"></div>
+            <div class="pixel-mushroom shroom-right"></div>
+            <div class="pixel-plant plant-right"></div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW PAGE 02 (RETRO STYLE - SUB ENVELOPE) ==================== -->
+    <div id="page02" class="retro-view">
+        <button id="undoBtn">&lt; UNDO</button>
+        <!-- Page Amplop Sub memanggil Help 2 -->
+        <button class="help-btn retro-help-btn" onclick="showHelp(2)">HELP</button>
+        
+        <div class="pixel-clouds">
+            <div class="p-cloud cloud-1"></div>
+            <div class="p-cloud cloud-2"></div>
+        </div>
+
+        <div id="subEnvelopeContainer" class="envelope-grid-p2">
+            <!-- Tombol surat akan muncul di sini via JS -->
+        </div>
+
+        <div class="retro-ground">
+            <div class="pixel-plant plant-left"></div>
+            <div class="pixel-mushroom shroom-left"></div>
+            <div class="pixel-mushroom shroom-right"></div>
+            <div class="pixel-plant plant-right"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL HELP 1 (UNTUK POHON) ==================== -->
+    <div id="helpModal1" class="help-modal">
+        <div class="help-content">
+            <p>Haloo berikut ini adalah tujuan gue ngebuat website ini dan analogy pohon ga jelas ini:</p>
+            <ol style="text-align: left; margin-bottom: 20px; color: white;">
+                <li>Pohon yang layu itu adalah lu satu tahun terakhir ini, mungkin itu adalah fase terendah di hidup lu dan bentuk terburuk diri lu</li>
+                <li>Aksi lu utk menyiram pohon itu adalah bukti betapa hebatnya diri lu buat ga nyerah sama keadaan</li>
+                <li>Air yg lu pake buat nyiram pohonnya adalah banyaknya upaya dan kerja keras yang udah lu lakuin</li>
+                <li>Dari air yang lu curahkan itu, pohonnya lama-lama tumbuh dan jadi indah kan? aduh hrsnya ada bunga' di pohonnya cmn gue udh ngantuk</li>
+                <li>Kalo diliat dri sudut pandang orang biasa pasti pohonnya keliatan jelek. Tpi di mata orang yg udh ngelakuin bnyk upaya buat nyelamatin pohon itu, bakal berpikir itu pohon yg paling indah</li>
+                <li>Harapan utama gue, website ini bisa nemenin perjalanan lu selama maba. Gue harap klo suatu saat lu lagi merasa terpuruk di sana. Lu bisa inget perjuangan awal lu lewat website ini.</li>
+            </ol>
+            <button onclick="closeHelp(1)">OK</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL HELP 2 (UNTUK AMPLOP/RETRO) ==================== -->
+   <div id="helpModal2" class="help-modal">
+        <div class="help-content retro-help-content">
+            <h3 style="color: #e74c3c; margin-bottom: 15px;">Petunjuk BACA!</h3>
+            
+            <!-- Paragraf Pembuka -->
+            <p style="color: white; line-height: 1.6; margin-bottom: 15px;">
+                ADOHH anjr gue ngapain sih bikin ginian, cmn yaudahlah ya udh terlanjur. gue tu pgn ngasih lu hadiah cmn bingung apa krn ga sempet. Akhirnya kepikiran ini, tpi kyk askakjsk ini ga jls bgt konsepnya, tpi hargai epport gweh yahhhhh.
+            </p>
+
+            <!-- Poin-poin Penomoran -->
+            <ol style="color: white; line-height: 1.6; margin-bottom: 15px; text-align: left; padding-left: 25px;">
+                <li style="margin-bottom: 8px;">Surat "MABA" bisa lu baca ketika mau flight dan saat ospek.</li>
+                <li style="margin-bottom: 8px;">Surat "SEMDIH" ya lu baca pas semdih</li>
+                <li style="margin-bottom: 8px;">Surat "SEMNANG" ya lu baca pas semnang</li>
+                <li style="margin-bottom: 8px;">Surat "BOKEK" bisa lu baca kpn aja, krn skrng jg udh bokek kan?</li>
+            </ol>
+
+            <!-- Paragraf Penutup -->
+            <p style="color: white; line-height: 1.6; margin-bottom: 20px;">
+                jujur sebagain tulisannya udh ngelantur krn gue kekurangan waktu dan udh ngantuk. Harapa gueh sih lu bisa ikutin aturan itu, tpi klo lu mau baca semua sekaligus yaudehlah ye.
+            </p>
+            
+            <button class="retro-close-btn" onclick="closeHelp(2)" style="background: #e74c3c; color: white; border: 2px solid white; padding: 10px 20px; cursor: pointer; font-family: 'Press Start 2P', cursive; font-size: 0.7rem;">MENGERTI</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL POP-UP ISI SURAT ==================== -->
+    <div id="letterModal" class="letter-modal-container">
+        <div class="letter-modal-content">
+            <h3 id="letterTitle">Surat</h3>
+            <div class="letter-body" id="letterBody">
+                <!-- Isi teks panjang dari JS akan masuk ke sini -->
+            </div>
+            <button id="closeLetterBtn">Kembali ke Halaman Sebelumnya</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
